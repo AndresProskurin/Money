@@ -6,15 +6,15 @@ struct Account
     int acc_no{};
     std::string name{};
     double balance{};
-
-    void display() {
-        std::cout << "Ваш счет: " << name << ", " << acc_no << ", " << balance << std::endl;
-    }
 };
 
 
 void new_balance(Account &acc, double amount) {
     acc.balance = amount;
+}
+
+void display(Account acc) {
+        std::cout << "Ваш счет: " << acc.name << ", " << acc.acc_no << ", " << acc.balance << std::endl;
 }
 
 
@@ -38,7 +38,7 @@ int main() {
     std::cin >> amount;
 
     new_balance(acc1, amount);
-    acc1.display();
+    display(acc1);
 
     return 0;
 }
